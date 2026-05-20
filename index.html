@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stolnoteniski knockout turnir</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <h1>Stolnoteniski knockout turnir</h1>
+        <p>Unesi 32 igrača, pokreni turnir i upiši rezultate za svaki meč.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="startButton">Start turnira</button>
+        <button id="resetButton" class="secondary">Reset</button>
+        <button id="savePdfButton" class="secondary">Spremi PDF</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel players">
+        <div class="panel-header"><h2>Unos igrača</h2></div>
+        <div id="playerList" class="player-list"></div>
+      </section>
+
+      <section class="panel controls">
+        <div class="panel-header"><h2>Trenutni meč</h2></div>
+        <p style="font-size: 0.9rem; color: #666; margin: 0 0 12px;">Prevuci imena sa lijeve strane na meč ispod</p>
+        <div class="match-card">
+          <div id="playerA" class="match-player">-</div>
+          <div class="match-vs">VS</div>
+          <div id="playerB" class="match-player">-</div>
+        </div>
+
+        <div class="score-row">
+          <label for="scoreInput">Rezultat</label>
+          <input id="scoreInput" placeholder="11/5 ili 11-5" autocomplete="off" />
+          <button id="scoreButton">Unesi rezultat</button>
+        </div>
+
+        <div id="statusBox" class="status-box">Unesite 32 imena i pritisnite Start turnira.</div>
+      </section>
+
+      <section class="panel bracket">
+        <div class="panel-header"><h2>Ždrijeb</h2></div>
+        <div id="bracketGrid" class="bracket-grid"></div>
+      </section>
+    </main>
+
+    <section class="panel history">
+      <div class="panel-header"><h2>Povijest mečeva</h2></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
